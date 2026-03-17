@@ -12,91 +12,53 @@
 <body>
     
 
-    <header class="py-3.5">
-        <div class="container max-w-[1440px] w-full mx-auto px-5">
-            <nav class="md:flex flex-wrap items-center justify-between">
-                <a href="./index.html" class="flex">
-                    <img class="md:mx-0 mx-auto md:mb-0 mb-[15px]" src="./images/Logo.svg" alt="">
-                     <div class="flex flex-wrap md:mx-0 items-center justify-center gap-[15px] mb-[15px]  md:hidden">
-                    <img src="./images/Button.svg" alt="">
-                    <img src="./images/User Profile.svg" alt="">
-                </div>
+    <header class="py-3.5 bg-base-100 shadow-md">
+    <div class="container max-w-[1440px] w-full mx-auto px-5">
+        <nav class="flex flex-wrap items-center justify-between gap-4">
+            
+            <div class="flex items-center justify-between w-full md:w-auto">
+                <a href="./index.html">
+                    <img src="./images/Logo.svg" alt="Logo">
                 </a>
-                <form id="form"  class="search  border  hover:shadow-inner  transition-all duration-300 border-gray-400 bg-[#F1F5F9] rounded-full min-w-[320px] md:min-w-[512px] flex px-5 py-[10px]  items-center gap-2">
-                    <img class="" src="./images/Icon.svg" alt="">
-                    <input id="input" class=" outline-none border-none w-full bg-transparent" type="text" placeholder="Search for backpacks, electronics, jewelry...">
-                    <button type="submit" hidden></button>
-                </form>
-                <div class="hidden md:flex items-center gap-[15px]">
-                    <div id="light-mode-toggle" class="dropdown">
-  <div tabindex="0" role="button" class="btn m-1">
-    Theme
-    <svg
-      width="12px"
-      height="12px"
-      class="inline-block h-2 w-2 fill-current opacity-60"
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 2048 2048">
-      <path d="M1799 349l242 241-1017 1017L7 590l242-241 775 775 775-775z"></path>
-    </svg>
-  </div>
-  <ul tabindex="-1" class="dropdown-content bg-base-300 rounded-box z-1 w-52 p-2 shadow-2xl">
-    <li>
-      <input
-        type="radio"
-        name="theme-dropdown"
-        class="theme-controller w-full btn btn-sm btn-block btn-ghost justify-start"
-        aria-label="Default"
-        value="default" />
-    </li>
-    <li>
-      <input
-        type="radio"
-        name="theme-dropdown"
-        class="theme-controller w-full btn btn-sm btn-block btn-ghost justify-start"
-        aria-label="Retro"
-        value="retro" />
-    </li>
-    <li>
-      <input
-        type="radio"
-        name="theme-dropdown"
-        class="theme-controller w-full btn btn-sm btn-block btn-ghost justify-start"
-        aria-label="Cyberpunk"
-        value="cyberpunk" />
-    </li>
-    <li>
-      <input
-        type="radio"
-        name="theme-dropdown"
-        class="theme-controller w-full btn btn-sm btn-block btn-ghost justify-start"
-        aria-label="Valentine"
-        value="valentine" />
-    </li>
-    <li>
-      <input
-        type="radio"
-        name="theme-dropdown"
-        class="theme-controller w-full btn btn-sm btn-block btn-ghost justify-start"
-        aria-label="Aqua"
-        value="aqua" />
-    </li>
-    <li>
-      <input
-        type="radio"
-        name="theme-dropdown"
-        class="theme-controller w-full btn btn-sm btn-block btn-ghost justify-start"
-        aria-label="Dark Mode"
-        value="dark" />
-    </li>
-  </ul>
-</div>
-                    <img src="./images/Button.svg" alt="">
-                    <img src="./images/User Profile.svg" alt="">
+                
+                <div class="flex items-center gap-3 md:hidden">
+                    <button class="auth-btn px-4 py-2 bg-emerald-500 text-white rounded-md text-sm font-medium" onclick="handleAuthAction()">Log In</button>
+                    <img src="./images/Button.svg" class="w-6" alt="Cart">
+                    <img src="./images/User Profile.svg" class="w-6" alt="Profile">
                 </div>
-            </nav>
-        </div>
-    </header>
+            </div>
+
+            <form id="form" class="order-3 md:order-2 border border-gray-400 bg-base-200 rounded-full w-full md:flex-1 md:max-w-[512px] flex px-5 py-[10px] items-center gap-2">
+                <img src="./images/Icon.svg" alt="Search">
+                <input id="input" class="outline-none border-none w-full bg-transparent" type="text" placeholder="Search for items...">
+                <button type="submit" hidden></button>
+            </form>
+
+            <div class="hidden md:flex items-center gap-[15px] order-2 md:order-3">
+                
+                <button class="auth-btn px-6 py-2 bg-emerald-500 text-white rounded-md hover:bg-emerald-600 transition-all font-medium" onclick="handleAuthAction()">Log I</button>
+
+                <div class="dropdown dropdown-end">
+                    <div tabindex="0" role="button" class="btn btn-ghost border border-gray-300">Theme
+                        <svg width="12px" height="12px" class="inline-block fill-current opacity-60" viewBox="0 0 2048 2048"><path d="M1799 349l242 241-1017 1017L7 590l242-241 775 775 775-775z"></path></svg>
+                    </div>
+                    <ul tabindex="0" class="dropdown-content bg-base-300 rounded-box z-[100] w-52 p-2 shadow-2xl mt-2">
+                        <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="Default" value="default"/></li>
+                        <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="Dark" value="dark"/></li>
+                        <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="Retro" value="retro"/></li>
+                        <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="Cyberpunk" value="cyberpunk"/></li>
+                        <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="Valentine" value="valentine"/></li>
+                        <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="Aqua" value="aqua"/></li>
+                    </ul>
+                </div>
+
+                <img src="./images/Button.svg" class="cursor-pointer" alt="Cart">
+                <img src="./images/User Profile.svg" class="cursor-pointer" alt="Profile">
+            </div>
+
+        </nav>
+    </div>
+</header>
     <hr class="mt-[14px] text-gray-300">
 
 

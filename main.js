@@ -80,3 +80,30 @@ function filterProducts(category) {
     renderProducts(filtered);
     userMain.scrollIntoView({ behavior: "smooth" });
 }
+
+// Sahifa yuklanganda tugma holatini tekshirish
+window.onload = function() {
+    const authBtn = document.getElementById('auth-btn');
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+
+    if (isLoggedIn === 'true') {
+        authBtn.innerText = 'Chiqish';
+    } else {
+        authBtn.innerText = 'Log In';
+    }
+};
+
+// Tugma bosilganda nima bo'lishi
+function handleAuthAction() {
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+
+    if (isLoggedIn === 'true') {
+        // Agar kirgan bo'lsa, chiqish funksiyasi
+        localStorage.removeItem('isLoggedIn');
+        alert("Siz tizimdan chiqdingiz");
+        location.reload(); // Sahifani yangilash
+    } else {
+        // Agar kirmagan bo'lsa, login sahifasiga o'tish
+        window.location.href = 'login.html';
+    }
+}
